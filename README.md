@@ -27,3 +27,6 @@ Todas as bibliotecas (Three.js r147, GSAP + ScrollTrigger, Lenis) e fontes (Teno
 ## Notas
 - `assets/js/logo-data.js` / `assets/avra-wordmark.svg`: vetorização da assinatura a partir da referência do guia — não substitui a homologação do mestre em curvas.
 - Mockups e fotos foram extraídos do PDF do guia e são simulações visuais.
+
+## ALL IN EDUCAÇÃO (`/allin/`)
+Apresentação interativa da identidade visual da ALL IN EDUCAÇÃO, com brasão em 3D, construção do símbolo, versões da marca, paleta, tipografia Duplet, grafismo e aplicações. Materiais do Drive da BRITTO* (pasta "ALL IN EDUCAÇÃO - REBRANDING").

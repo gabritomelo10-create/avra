@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL IN EDUCAÇÃO · Identidade Visual</title>
+<meta name="description" content="Apresentação interativa da identidade visual da ALL IN EDUCAÇÃO: símbolo, versões da marca, paleta, tipografia, grafismo e aplicações.">
+<meta name="theme-color" content="#0A212E">
+<link rel="icon" href="assets/logo/icone-dourado.png">
+<link rel="preload" href="assets/fonts/Duplet-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Duplet-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/allin.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/logo/icone-dourado.png" alt="" class="loader__icon">
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+</div>
+
+<header class="bar" id="bar">
+  <a href="#topo" class="bar__logo" aria-label="ALL IN EDUCAÇÃO — início"><img src="assets/logo/logo-horizontal-dourado.png" alt="ALL IN EDUCAÇÃO" width="2055" height="630"></a>
+  <nav class="bar__nav" aria-label="Capítulos">
+    <a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#grafismo">Grafismo</a><a href="#aplicacoes">Aplicações</a>
+  </nav>
+  <span class="bar__chapter" id="chapter">Identidade Visual</span>
+</header>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<main>
+
+<!-- ============ ABERTURA ============ -->
+<section class="hero" id="topo" data-chapter="Identidade Visual">
+  <div class="hero__bg" aria-hidden="true"><i class="hb hb--1"></i><i class="hb hb--2"></i><i class="hb hb--light"></i></div>
+  <canvas class="hero__gl" id="heroGL" aria-label="Brasão ALL IN EDUCAÇÃO em 3D — arraste para girar"></canvas>
+  <div class="hero__fallback" aria-hidden="true"><img src="assets/logo/brasao-dourado.png" alt=""></div>
+  <div class="wrap hero__content">
+    <p class="eyebrow">Guia de Identidade Visual</p>
+    <h1 class="hero__brand"><img src="assets/logo/logo-horizontal-dourado.png" alt="ALL IN EDUCAÇÃO" width="2055" height="630"></h1>
+    <div class="hero__row">
+      <p class="hero__claim">Conhecimento clássico. Linguagem do futuro.</p>
+      <span class="hero__hint">Arraste o brasão · role para conhecer a marca</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ESSÊNCIA ============ -->
+<section class="essence section--light" data-chapter="Essência">
+  <div class="wrap essence__grid">
+    <div>
+      <p class="eyebrow">Essência</p>
+      <h2 class="display split-lines">Tudo dentro.<br>Ninguém de fora.</h2>
+    </div>
+    <div class="essence__text">
+      <p class="lead reveal">ALL IN é a decisão de entrar por inteiro: no aprendizado, na carreira e no futuro de cada aluno. A marca junta a seriedade de uma instituição de ensino com a velocidade do mundo digital.</p>
+      <p class="reveal">O brasão traz essa ideia no próprio desenho. Um livro aberto, as páginas virando, um circuito que nasce das linhas do texto e o monograma Ai no centro. Tradição e tecnologia no mesmo escudo.</p>
+    </div>
+  </div>
+  <ul class="wrap pillars">
+    <li class="reveal"><b>Excelência</b><span>A forma do escudo e o dourado falam de padrão alto e de conquista.</span></li>
+    <li class="reveal"><b>Conhecimento</b><span>O livro aberto é o ponto de partida: ensinar é abrir caminhos.</span></li>
+    <li class="reveal"><b>Inovação</b><span>O circuito mostra que a escola acompanha a tecnologia e a inteligência artificial.</span></li>
+    <li class="reveal"><b>Pertencimento</b><span>ALL IN é coletivo: quem entra faz parte de uma comunidade.</span></li>
+  </ul>
+</section>
+
+<!-- ============ SÍMBOLO ============ -->
+<section class="symbol" id="simbolo" data-chapter="O símbolo">
+  <div class="symbol__pin">
+    <div class="wrap symbol__grid">
+      <div class="symbol__steps" id="symSteps">
+        <p class="eyebrow">O símbolo</p>
+        <div class="sstep is-on" data-part="escudo"><b>01</b><h3>O escudo</h3><p>A moldura de instituição. Protege, dá unidade e carrega a ideia de tradição acadêmica.</p></div>
+        <div class="sstep" data-part="livro"><b>02</b><h3>O livro aberto</h3><p>Páginas em movimento ocupam o escudo inteiro: o conhecimento é a matéria-prima da marca.</p></div>
+        <div class="sstep" data-part="circuito"><b>03</b><h3>O circuito</h3><p>As linhas do texto viram trilhas de um circuito. O ensino se conecta à tecnologia.</p></div>
+        <div class="sstep" data-part="monograma"><b>04</b><h3>O monograma Ai</h3><p>A de ALL, i de IN. E também “AI”, inteligência artificial: o futuro dentro do livro.</p></div>
+        <div class="sstep" data-part="todo"><b>05</b><h3>Um brasão só</h3><p>Quatro ideias, uma leitura: a escola que forma para o mundo que está chegando.</p></div>
+      </div>
+      <div class="symbol__art" id="symArt">
+        <svg viewBox="0 0 3003 3453" aria-label="Brasão ALL IN EDUCAÇÃO com destaque de cada parte">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DABF6D"/><stop offset="1" stop-color="#C08C4C"/></linearGradient>
+            <clipPath id="cEscudo"><path d="M0 330 H170 V2350 L1500 3020 L2830 2350 V330 H3003 V3453 H0 Z"/></clipPath>
+            <clipPath id="cLivro"><path d="M300 0 H2700 V1300 H1500 V3100 H300 Z M1500 1350 H2700 V3100 H1500 Z"/></clipPath>
+            <clipPath id="cCircuito"><rect x="320" y="1420" width="1180" height="1650"/></clipPath>
+            <clipPath id="cMono"><rect x="1700" y="300" width="700" height="800"/></clipPath>
+          </defs>
+          <path class="sym-base" id="symBase"/>
+          <g class="sym-hi">
+            <path data-hi="escudo" clip-path="url(#cEscudo)"/>
+            <path data-hi="livro" clip-path="url(#cLivro)"/>
+            <path data-hi="circuito" clip-path="url(#cCircuito)"/>
+            <path data-hi="monograma" clip-path="url(#cMono)"/>
+            <path data-hi="todo"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERSÕES ============ -->
+<section class="versions section--light" id="versoes" data-chapter="Versões da marca">
+  <div class="wrap">
+    <div class="versions__head">
+      <div>
+        <p class="eyebrow">Versões da marca</p>
+        <h2 class="display split-lines">Uma assinatura.<br>Cinco formatos.</h2>
+      </div>
+      <div class="chips" role="tablist" aria-label="Versão da marca" id="verTabs">
+        <button class="chip is-on" data-v="horizontal">Principal horizontal</button>
+        <button class="chip" data-v="vertical">Principal vertical</button>
+        <button class="chip" data-v="alternativa">Alternativa</button>
+        <button class="chip" data-v="circular">Selo circular</button>
+        <button class="chip" data-v="icone">Ícone</button>
+      </div>
+    </div>
+    <div class="vstage" id="vStage">
+      <img id="vImg" src="assets/logo/logo-horizontal-dourado.png" alt="Logo principal horizontal ALL IN EDUCAÇÃO">
+      <span class="vstage__light"></span>
+    </div>
+    <div class="versions__foot">
+      <p id="vText">A versão principal. Use sempre que houver espaço horizontal: site, apresentações, assinaturas e materiais institucionais.</p>
+      <div class="chips chips--bg" aria-label="Fundo">
+        <button class="sw is-on" data-bg="#12395E" style="--c:#12395E" aria-label="Fundo azul ALL IN"></button>
+        <button class="sw" data-bg="#0A212E" style="--c:#0A212E" aria-label="Fundo azul profundo"></button>
+        <button class="sw" data-bg="#F8F7F7" style="--c:#F8F7F7" aria-label="Fundo off-white"></button>
+        <button class="sw" data-bg="#2883C6" style="--c:#2883C6" aria-label="Fundo azul médio"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORES ============ -->
+<section class="colors" id="cores" data-chapter="Cores">
+  <div class="wrap colors__head">
+    <div>
+      <p class="eyebrow">Paleta</p>
+      <h2 class="display split-lines">Azul de confiança.<br>Dourado de conquista.</h2>
+    </div>
+    <p class="reveal">Os azuis constroem a base, do profundo ao ciano digital. O dourado entra como assinatura e destaque, sempre em degradê. Passe o mouse para abrir cada cor e clique para copiar o código.</p>
+  </div>
+  <div class="swatches" id="swatches">
+    <button class="swatch" style="--c:#0A212E;--t:#F8F7F7" data-hex="#0A212E"><span class="swatch__n">Azul profundo</span><span class="swatch__m">#0A212E<br>RGB 10 34 46<br>CMYK 99 75 53 67</span></button>
+    <button class="swatch" style="--c:#12395E;--t:#F8F7F7" data-hex="#12395E"><span class="swatch__n">Azul ALL IN</span><span class="swatch__m">#12395E<br>RGB 21 56 94<br>CMYK 100 79 36 27</span></button>
+    <button class="swatch" style="--c:#2883C6;--t:#F8F7F7" data-hex="#2883C6"><span class="swatch__n">Azul médio</span><span class="swatch__m">#2883C6<br>RGB 39 132 198<br>CMYK 79 39 0 0</span></button>
+    <button class="swatch" style="--c:#56C2DE;--t:#0A212E" data-hex="#56C2DE"><span class="swatch__n">Ciano</span><span class="swatch__m">#56C2DE<br>RGB 86 193 221<br>CMYK 62 0 12 0</span></button>
+    <button class="swatch swatch--gold" style="--c:#C08C4C;--t:#0A212E" data-hex="#C08C4C"><span class="swatch__n">Bronze</span><span class="swatch__m">#C08C4C<br>RGB 192 140 76<br>CMYK 21 44 74 11</span></button>
+    <button class="swatch swatch--gold" style="--c:#DABF6D;--t:#0A212E" data-hex="#DABF6D"><span class="swatch__n">Dourado</span><span class="swatch__m">#DABF6D<br>RGB 218 191 109<br>CMYK 16 22 65 3</span></button>
+    <button class="swatch" style="--c:#F8F7F7;--t:#0A212E" data-hex="#F8F7F7"><span class="swatch__n">Off-white</span><span class="swatch__m">#F8F7F7<br>RGB 248 247 247<br>CMYK 4 3 3 0</span></button>
+  </div>
+  <div class="wrap gradients">
+    <div class="grad grad--gold"><b>Degradê dourado</b><span>#C08C4C → #DABF6D</span></div>
+    <div class="grad grad--blue"><b>Degradê azul</b><span>#0A212E → #2883C6</span></div>
+    <div class="grad grad--cyan"><b>Degradê digital</b><span>#2883C6 → #56C2DE</span></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</section>
+
+<!-- ============ TIPOGRAFIA ============ -->
+<section class="type section--light" id="tipografia" data-chapter="Tipografia">
+  <div class="wrap">
+    <div class="type__head">
+      <div>
+        <p class="eyebrow">Tipografia</p>
+        <h2 class="display split-lines">Duplet.<br>Geométrica e próxima.</h2>
+      </div>
+      <p class="reveal">Uma família só, do Light ao Extrabold. Formas geométricas e cantos suaves conversam com o lettering ALL IN e dão clareza ao conteúdo de aula.</p>
+    </div>
+    <div class="type__grid">
+      <div class="type__aa" id="typeAa" aria-hidden="true">Aa</div>
+      <div class="type__side">
+        <label class="weight" for="weight">Peso <output id="weightOut">Regular 400</output></label>
+        <input type="range" id="weight" min="300" max="800" step="100" value="400">
+        <div class="type__weights">
+          <span style="font-weight:300">Light</span><span style="font-weight:400">Regular</span><span style="font-weight:600">Semibold</span><span style="font-weight:700">Bold</span><span style="font-weight:800">Extrabold</span>
+        </div>
+        <p class="type__glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · ÁÉÍÓÚÃÕÇ áéíóúãõç</p>
+      </div>
+    </div>
+    <div class="type__live" contenteditable="true" spellcheck="false" id="typeLive">Plano estratégico com quem vive o mercado.</div>
+    <p class="small">Clique no texto acima e escreva para testar a fonte.</p>
+  </div>
+</section>
+
+<!-- ============ GRAFISMO ============ -->
+<section class="pattern" id="grafismo" data-chapter="Grafismo">
+  <div class="wrap pattern__head">
+    <div>
+      <p class="eyebrow">Grafismo</p>
+      <h2 class="display split-lines">O brasão,<br>desmontado em ritmo.</h2>
+    </div>
+    <p class="reveal">Escudos, livros abertos e páginas viram uma faixa contínua. Ela emoldura capas, certificados e banners, sempre na borda, nunca sobre o conteúdo. Passe o mouse para acelerar a faixa.</p>
+  </div>
+  <div class="band" id="band1"><div class="band__track"><img src="assets/img/pattern-dourado.png" alt=""><img src="assets/img/pattern-dourado.png" alt=""><img src="assets/img/pattern-dourado.png" alt=""></div></div>
+  <div class="band band--line band--rev" id="band2"><div class="band__track"><img src="assets/img/pattern-linha.png" alt=""><img src="assets/img/pattern-linha.png" alt=""><img src="assets/img/pattern-linha.png" alt=""></div></div>
+</section>
+
+<!-- ============ APLICAÇÕES ============ -->
+<section class="apps section--light" id="aplicacoes" data-chapter="Aplicações">
+  <div class="wrap apps__head">
+    <div>
+      <p class="eyebrow">Aplicações</p>
+      <h2 class="display split-lines">A marca na rotina<br>de quem aprende.</h2>
+    </div>
+    <p class="reveal">Da plataforma de estudos ao certificado na parede. Clique em uma aplicação para ampliar.</p>
+  </div>
+  <div class="wrap apps__grid">
+    <figure class="app app--wide tilt" data-full="assets/img/dashboard.jpg"><div class="app__img"><img src="assets/img/dashboard.jpg" alt="Plataforma de estudos ALL IN EDUCAÇÃO em um notebook" loading="lazy"></div><figcaption><b>Plataforma</b>Dashboard do aluno, trilhas e certificados</figcaption><i class="app__glare"></i></figure>
+    <figure class="app tilt" data-full="assets/img/certificado.jpg"><div class="app__img"><img src="assets/img/certificado.jpg" alt="Certificado digital ALL IN EDUCAÇÃO" loading="lazy"></div><figcaption><b>Certificado digital</b>Selo circular e grafismo na moldura</figcaption><i class="app__glare"></i></figure>
+    <figure class="app tilt" data-full="assets/img/apostila-escuro.jpg"><div class="app__img"><img src="assets/img/apostila-escuro.jpg" alt="Apostila de material complementar" loading="lazy"></div><figcaption><b>Material complementar</b>Capa em azul com selo e faixa dourada</figcaption><i class="app__glare"></i></figure>
+    <figure class="app tilt" data-full="assets/img/moletom.jpg"><div class="app__img"><img src="assets/img/moletom.jpg" alt="Moletom azul com selo dourado" loading="lazy"></div><figcaption><b>Moletom</b>Selo circular em dourado</figcaption><i class="app__glare"></i></figure>
+    <figure class="app tilt" data-full="assets/img/mousepad.jpg"><div class="app__img"><img src="assets/img/mousepad.jpg" alt="Mousepad com grafismo em degradê azul" loading="lazy"></div><figcaption><b>Mousepad</b>Grafismo em degradê digital</figcaption><i class="app__glare"></i></figure>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final" data-chapter="ALL IN EDUCAÇÃO">
+  <div class="final__band"><div class="band__track"><img src="assets/img/pattern-dourado.png" alt=""><img src="assets/img/pattern-dourado.png" alt=""><img src="assets/img/pattern-dourado.png" alt=""></div></div>
+  <div class="wrap final__inner">
+    <img src="assets/logo/logo-circular-dourado.png" alt="Selo ALL IN EDUCAÇÃO" class="final__seal" id="seal" width="1151" height="1151">
+    <h2 class="display">Entre por inteiro.</h2>
+  </div>
+  <footer class="wrap footer">
+    <div class="footer__credit"><span>Identidade visual e experiência digital por</span><img src="../assets/img/britto-group.png" alt="BRITTO* GROUP" width="852" height="339"></div>
+    <div class="footer__meta"><span>© ALL IN EDUCAÇÃO</span><a href="#topo">Voltar ao topo ↑</a></div>
+  </footer>
+</section>
+
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox__close" aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
+  (function () { // a página abre mesmo se algum script falhar
+    function open() { var l = document.getElementById('loader'); if (l) l.style.display = 'none'; document.body.classList.remove('is-loading'); }
+    window.addEventListener('error', function () { setTimeout(open, 600); });
+    setTimeout(open, 6000);
+  })();
+</script>
+<script src="../assets/vendor/three.min.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="assets/js/brasao.js"></script>
+<script src="assets/js/allin.js"></script>
+</body>
+</html>
