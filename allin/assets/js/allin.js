@@ -40,6 +40,9 @@
     $$('.reveal').forEach((el) => gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
     gsap.from('.swatch', { yPercent: 25, opacity: 0, stagger: 0.06, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#swatches', start: 'top 82%' } });
     gsap.from('.app', { y: 50, opacity: 0, stagger: 0.08, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.apps__grid', start: 'top 85%' } });
+    gsap.fromTo('.audience__media img', { yPercent: -8 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.audience', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.founder', { y: 60, opacity: 0, stagger: 0.15, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.founders__grid', start: 'top 85%' } });
+    gsap.from('.formats li', { y: 24, opacity: 0, stagger: 0.08, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.formats', start: 'top 88%' } });
     gsap.fromTo('#seal', { rotate: -40, scale: 0.85 }, { rotate: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'center center', scrub: true } });
   }
 
@@ -228,6 +231,7 @@
   function apps() {
     const lb = $('#lightbox'), li = $('img', lb);
     const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start(); };
+    $$('.founder').forEach((el) => { if (touch) return; el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); gsap.to(el, { rotateY: ((e.clientX - r.left) / r.width - 0.5) * 6, rotateX: (0.5 - (e.clientY - r.top) / r.height) * 6, duration: 0.6 }); }); el.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1,.6)' })); });
     $$('.app').forEach((el) => {
       el.addEventListener('click', () => { li.src = el.dataset.full; lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop(); });
       if (touch) return;
