@@ -40,6 +40,13 @@
     $$('.reveal').forEach((el) => gsap.from(el, { y: 28, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
     gsap.from('.swatch', { yPercent: 25, opacity: 0, stagger: 0.06, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#swatches', start: 'top 82%' } });
     gsap.from('.app', { y: 50, opacity: 0, stagger: 0.08, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.apps__grid', start: 'top 85%' } });
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const to = +el.dataset.count, o = { v: to > 1000 && to < 2100 && to !== 1500 ? to - 30 : 0 };
+      const fmt = (v) => to === 1500 ? Math.round(v).toLocaleString('pt-BR') : String(Math.round(v));
+      el.textContent = fmt(o.v);
+      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = fmt(o.v); } }) });
+    });
+    gsap.from('.misuse__item', { y: 30, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.misuse__grid', start: 'top 85%' } });
     gsap.fromTo('.audience__media img', { yPercent: -8 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.audience', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.from('.founder', { y: 60, opacity: 0, stagger: 0.15, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.founders__grid', start: 'top 85%' } });
     gsap.from('.formats li', { y: 24, opacity: 0, stagger: 0.08, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.formats', start: 'top 88%' } });
@@ -184,11 +191,11 @@
   /* ---------- versões ---------- */
   function versions() {
     const V = {
-      horizontal: ['logo-horizontal-dourado.png', 'A versão principal. Use sempre que houver espaço horizontal: site, apresentações, assinaturas e materiais institucionais.'],
-      vertical: ['logo-vertical-dourado.png', 'Para formatos altos ou quadrados: capas, posts, totens e peças centralizadas.'],
-      alternativa: ['logo-alt-horizontal-dourado.png', 'Brasão preenchido, mais pesado. Funciona bem em tamanhos menores e em fundos com textura.'],
-      circular: ['logo-circular-dourado.png', 'O selo. Certificados, apostilas, vestuário e carimbos: onde a marca precisa soar institucional.'],
-      icone: ['icone-dourado.png', 'O ícone sozinho, para avatar, favicon, aplicativo e marca d’água. Não usar no lugar da assinatura completa.']
+      horizontal: ['logo-horizontal-dourado.png', 'Logo principal horizontal. Brasão, livro, circuitos e o AI do All In Group: educação empresarial com padrão, método e atualização constante.'],
+      vertical: ['logo-vertical-dourado.png', 'Logo principal vertical, para formatos altos ou quadrados: capas, posts, totens e peças centralizadas.'],
+      alternativa: ['logo-alt-horizontal-dourado.png', 'Logo alternativa, com o ícone alternativo de brasão preenchido. Disponível também na versão vertical.'],
+      circular: ['logo-circular-dourado.png', 'Versão circular: ecossistema, continuidade e comunidade. Educação que não termina na aula, mas continua na execução e no crescimento dos negócios.'],
+      icone: ['icone-dourado.png', 'Ícone principal, para avatar, favicon, aplicativo e marca d’água. Existe também o ícone alternativo, preenchido.']
     };
     const img = $('#vImg'), stage = $('#vStage');
     $$('#verTabs .chip').forEach((b) => b.addEventListener('click', () => {
