@@ -30,3 +30,7 @@ Todas as bibliotecas (Three.js r147, GSAP + ScrollTrigger, Lenis) e fontes (Teno
 
 ## ALL IN EDUCAÇÃO (`/allin/`)
 Apresentação interativa da identidade visual da ALL IN EDUCAÇÃO, com brasão em 3D, construção do símbolo, versões da marca, paleta, tipografia Duplet, grafismo e aplicações. Materiais do Drive da BRITTO* (pasta "ALL IN EDUCAÇÃO - REBRANDING").
+
+## 25º Encontro da Fé Reformada (`/efr25/`)
+
+Página da campanha "Nosso Deus faz história" (Apocalipse 1.1-8): KV escrito pela pena, versículo escrito com a rolagem, preletores, linha do tempo dos 25 anos, mapa do EFR Missões, construção do símbolo, identidade e aplicações. Mapa do Brasil: @svg-maps/brazil (CC BY 4.0).
