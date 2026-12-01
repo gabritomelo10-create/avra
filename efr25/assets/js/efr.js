@@ -280,7 +280,7 @@
   function reels() {
     const box = $('#reels'), list = (window.EFR_REELS || []).filter(Boolean);
     if (!list.length) {
-      box.insertAdjacentHTML('afterend', '<div class="reel-empty"><a class="reel-phone" href="https://www.instagram.com/fereformada/" target="_blank" rel="noopener" aria-label="Assistir aos vídeos no Instagram @fereformada"><div><span class="play"></span></div></a><p class="lead">Os vídeos do 25º Encontro estão no perfil oficial <a href="https://www.instagram.com/fereformada/" target="_blank" rel="noopener">@fereformada</a>.</p></div>');
+      box.insertAdjacentHTML('afterend', '<div class="reel-empty"><a class="reel-phone" href="https://www.instagram.com/fereformadamanaus/" target="_blank" rel="noopener" aria-label="Assistir aos vídeos no Instagram @fereformadamanaus"><div><span class="play"></span></div></a><p class="lead">Os vídeos do 25º Encontro estão no perfil oficial <a href="https://www.instagram.com/fereformadamanaus/" target="_blank" rel="noopener">@fereformadamanaus</a>.</p></div>');
       return;
     }
     list.forEach((u) => box.insertAdjacentHTML('beforeend', '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a href="' + u + '" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>'));
