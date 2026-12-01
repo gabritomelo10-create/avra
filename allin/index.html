@@ -21,7 +21,7 @@
 <header class="bar" id="bar">
   <a href="#topo" class="bar__logo" aria-label="ALL IN EDUCAÇÃO — início"><img src="assets/logo/logo-horizontal-dourado.png" alt="ALL IN EDUCAÇÃO" width="2055" height="630"></a>
   <nav class="bar__nav" aria-label="Capítulos">
-    <a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#grafismo">Grafismo</a><a href="#aplicacoes">Aplicações</a>
+    <a href="#simbolo">Símbolo</a><a href="#versoes">Versões</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#grafismo">Grafismo</a><a href="#plataforma">Plataforma</a><a href="#aplicacoes">Aplicações</a>
   </nav>
   <span class="bar__chapter" id="chapter">Identidade Visual</span>
 </header>
@@ -68,34 +68,31 @@
 <section class="symbol" id="simbolo" data-chapter="O símbolo">
   <div class="symbol__pin">
     <div class="wrap symbol__grid">
-      <div class="symbol__steps" id="symSteps">
-        <p class="eyebrow">O símbolo</p>
-        <div class="sstep is-on" data-part="escudo"><b>01</b><h3>O escudo</h3><p>A moldura de instituição. Protege, dá unidade e carrega a ideia de tradição acadêmica.</p></div>
-        <div class="sstep" data-part="livro"><b>02</b><h3>O livro aberto</h3><p>Páginas em movimento ocupam o escudo inteiro: o conhecimento é a matéria-prima da marca.</p></div>
-        <div class="sstep" data-part="circuito"><b>03</b><h3>O circuito</h3><p>As linhas do texto viram trilhas de um circuito. O ensino se conecta à tecnologia.</p></div>
-        <div class="sstep" data-part="monograma"><b>04</b><h3>O monograma Ai</h3><p>A de ALL, i de IN. E também “AI”, inteligência artificial: o futuro dentro do livro.</p></div>
-        <div class="sstep" data-part="todo"><b>05</b><h3>Um brasão só</h3><p>Quatro ideias, uma leitura: a escola que forma para o mundo que está chegando.</p></div>
+      <div class="symbol__copy">
+        <p class="eyebrow">Construção do símbolo</p>
+        <h2 class="symbol__title">Quatro peças.<br>Um brasão.</h2>
+        <ol class="symbol__steps" id="symSteps">
+          <li data-part="escudo"><b>01</b><div><h3>O escudo</h3><p>Duas molduras, uma dentro da outra. A forma clássica das instituições de ensino: tradição, proteção e pertencimento.</p></div></li>
+          <li data-part="livro"><b>02</b><div><h3>O livro aberto</h3><p>Páginas em movimento preenchem o escudo. O conhecimento é a matéria-prima da marca.</p></div></li>
+          <li data-part="circuito"><b>03</b><div><h3>O circuito</h3><p>Na metade inferior, as linhas do texto viram trilhas de um circuito. O ensino se conecta à tecnologia.</p></div></li>
+          <li data-part="monograma"><b>04</b><div><h3>O monograma Ai</h3><p>A de ALL, i de IN. E também AI, inteligência artificial: o futuro escrito dentro do livro.</p></div></li>
+        </ol>
       </div>
       <div class="symbol__art" id="symArt">
-        <svg viewBox="0 0 3003 3453" aria-label="Brasão ALL IN EDUCAÇÃO com destaque de cada parte">
+        <svg viewBox="-60 -60 3123 3573" aria-label="Brasão ALL IN EDUCAÇÃO montado peça por peça">
           <defs>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DABF6D"/><stop offset="1" stop-color="#C08C4C"/></linearGradient>
-            <clipPath id="cEscudo"><path d="M0 330 H170 V2350 L1500 3020 L2830 2350 V330 H3003 V3453 H0 Z"/></clipPath>
-            <clipPath id="cLivro"><path d="M300 0 H2700 V1300 H1500 V3100 H300 Z M1500 1350 H2700 V3100 H1500 Z"/></clipPath>
-            <clipPath id="cCircuito"><rect x="320" y="1420" width="1180" height="1650"/></clipPath>
-            <clipPath id="cMono"><rect x="1700" y="300" width="700" height="800"/></clipPath>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DABF6D"/><stop offset=".55" stop-color="#CFA75E"/><stop offset="1" stop-color="#C08C4C"/></linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <clipPath id="symClip"><path id="symAll"/></clipPath>
           </defs>
-          <path class="sym-base" id="symBase"/>
-          <g class="sym-hi">
-            <path data-hi="escudo" clip-path="url(#cEscudo)"/>
-            <path data-hi="livro" clip-path="url(#cLivro)"/>
-            <path data-hi="circuito" clip-path="url(#cCircuito)"/>
-            <path data-hi="monograma" clip-path="url(#cMono)"/>
-            <path data-hi="todo"/>
-          </g>
+          <path class="sym-ghost" id="symGhost"/>
+          <g id="symParts"></g>
+          <rect class="sym-sheen" id="symSheen" x="-1200" y="-60" width="900" height="3573" clip-path="url(#symClip)"/>
         </svg>
+        <span class="symbol__tag" id="symTag">01 · Escudo</span>
       </div>
     </div>
+    <div class="symbol__bar"><span id="symBar"></span></div>
   </div>
 </section>
 
@@ -196,18 +193,35 @@
   <div class="band band--line band--rev" id="band2"><div class="band__track"><img src="assets/img/pattern-linha.png" alt=""><img src="assets/img/pattern-linha.png" alt=""><img src="assets/img/pattern-linha.png" alt=""></div></div>
 </section>
 
+<!-- ============ PLATAFORMA (MAC 3D) ============ -->
+<section class="mac" id="plataforma" data-chapter="Plataforma">
+  <div class="wrap mac__head">
+    <div>
+      <p class="eyebrow">Experiência digital</p>
+      <h2 class="display split-lines">A marca na tela<br>de quem estuda.</h2>
+    </div>
+    <p class="reveal">A plataforma do aluno e o certificado digital seguem o mesmo sistema: azul de base, dourado nas conquistas e o grafismo de escudos emoldurando o conteúdo. Arraste para girar o notebook.</p>
+  </div>
+  <div class="mac__stage" id="macStage">
+    <canvas id="macGL" aria-label="Notebook em 3D exibindo a plataforma ALL IN EDUCAÇÃO"></canvas>
+    <div class="mac__tabs" role="tablist" aria-label="Tela exibida">
+      <button class="is-on" data-screen="0" role="tab" aria-selected="true">Plataforma do aluno</button>
+      <button data-screen="1" role="tab" aria-selected="false">Certificado digital</button>
+    </div>
+    <img class="mac__fallback" src="assets/img/dashboard.jpg" alt="Plataforma ALL IN EDUCAÇÃO em um notebook" hidden>
+  </div>
+</section>
+
 <!-- ============ APLICAÇÕES ============ -->
 <section class="apps section--light" id="aplicacoes" data-chapter="Aplicações">
   <div class="wrap apps__head">
     <div>
       <p class="eyebrow">Aplicações</p>
-      <h2 class="display split-lines">A marca na rotina<br>de quem aprende.</h2>
+      <h2 class="display split-lines">Também fora<br>da tela.</h2>
     </div>
-    <p class="reveal">Da plataforma de estudos ao certificado na parede. Clique em uma aplicação para ampliar.</p>
+    <p class="reveal">Do material de aula ao uniforme da turma. Clique em uma aplicação para ampliar.</p>
   </div>
   <div class="wrap apps__grid">
-    <figure class="app app--wide tilt" data-full="assets/img/dashboard.jpg"><div class="app__img"><img src="assets/img/dashboard.jpg" alt="Plataforma de estudos ALL IN EDUCAÇÃO em um notebook" loading="lazy"></div><figcaption><b>Plataforma</b>Dashboard do aluno, trilhas e certificados</figcaption><i class="app__glare"></i></figure>
-    <figure class="app tilt" data-full="assets/img/certificado.jpg"><div class="app__img"><img src="assets/img/certificado.jpg" alt="Certificado digital ALL IN EDUCAÇÃO" loading="lazy"></div><figcaption><b>Certificado digital</b>Selo circular e grafismo na moldura</figcaption><i class="app__glare"></i></figure>
     <figure class="app tilt" data-full="assets/img/apostila-escuro.jpg"><div class="app__img"><img src="assets/img/apostila-escuro.jpg" alt="Apostila de material complementar" loading="lazy"></div><figcaption><b>Material complementar</b>Capa em azul com selo e faixa dourada</figcaption><i class="app__glare"></i></figure>
     <figure class="app tilt" data-full="assets/img/moletom.jpg"><div class="app__img"><img src="assets/img/moletom.jpg" alt="Moletom azul com selo dourado" loading="lazy"></div><figcaption><b>Moletom</b>Selo circular em dourado</figcaption><i class="app__glare"></i></figure>
     <figure class="app tilt" data-full="assets/img/mousepad.jpg"><div class="app__img"><img src="assets/img/mousepad.jpg" alt="Mousepad com grafismo em degradê azul" loading="lazy"></div><figcaption><b>Mousepad</b>Grafismo em degradê digital</figcaption><i class="app__glare"></i></figure>
@@ -243,6 +257,8 @@
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="assets/js/brasao.js"></script>
+<script src="assets/js/brasao-partes.js"></script>
+<script src="assets/js/mac3d.js"></script>
 <script src="assets/js/allin.js"></script>
 </body>
 </html>

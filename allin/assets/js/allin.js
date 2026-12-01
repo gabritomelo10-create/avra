@@ -135,8 +135,8 @@
       const narrow = camera.aspect < 0.8;
       group.rotation.y = (c.x - 0.5) * 0.7 + spin.y + Math.sin(t * 0.3) * 0.08 + st.scroll * 1.2 - (1 - st.reveal) * 1.6;
       group.rotation.x = (c.y - 0.5) * 0.4 + Math.sin(t * 0.4) * 0.03;
-      group.position.y = (narrow ? 2.1 : 0.35) + Math.sin(t * 0.6) * 0.06 + st.scroll * 1.5;
-      const s = 0.6 + st.reveal * 0.4; group.scale.setScalar(s);
+      group.position.y = (narrow ? 2.1 : 0.1) + Math.sin(t * 0.6) * 0.06 + st.scroll * 1.5;
+      const s = (narrow ? 1 : 0.92) * (0.6 + st.reveal * 0.4); group.scale.setScalar(s);
       pt.position.set((c.x - 0.5) * 8, -(c.y - 0.5) * 5, 4);
       dust.rotation.y = t * 0.01; dust.position.y = Math.sin(t * 0.2) * 0.2;
       renderer.render(scene, camera);
@@ -144,19 +144,38 @@
     return () => gsap.to(st, { reveal: 1, duration: 2.2, ease: 'power3.out' });
   }
 
-  /* ---------- símbolo: partes em destaque com a rolagem ---------- */
+  /* ---------- símbolo: o brasão é montado peça por peça com a rolagem ---------- */
   function symbol() {
-    $('#symBase').setAttribute('d', AIE_BRASAO.d);
-    $$('.sym-hi path').forEach((p) => p.setAttribute('d', AIE_BRASAO.d));
-    const steps = $$('.sstep');
-    const set = (k) => {
-      steps.forEach((s, i) => s.classList.toggle('is-on', i === k));
-      const part = steps[k].dataset.part;
-      $$('.sym-hi path').forEach((p) => p.classList.toggle('is-on', p.dataset.hi === part));
-    };
-    set(0);
-    ScrollTrigger.create({ trigger: '#simbolo', start: 'top top', end: 'bottom bottom', onUpdate: (s) => set(Math.min(steps.length - 1, Math.floor(s.progress * steps.length * 0.999))) });
-    gsap.fromTo('#symArt svg', { rotateY: -18, scale: 0.92 }, { rotateY: 10, scale: 1, ease: 'none', transformPerspective: 1200, scrollTrigger: { trigger: '#simbolo', start: 'top top', end: 'bottom bottom', scrub: true } });
+    const NS = 'http://www.w3.org/2000/svg', P = window.AIE_PARTES, order = ['escudo', 'livro', 'circuito', 'monograma'];
+    const LABEL = { escudo: '01 · Escudo', livro: '02 · Livro aberto', circuito: '03 · Circuito', monograma: '04 · Monograma Ai' };
+    const all = order.map((k) => P[k]).join(' ');
+    $('#symGhost').setAttribute('d', all); $('#symAll').setAttribute('d', all);
+    const box = $('#symParts'), parts = {};
+    order.forEach((k) => {
+      const g = document.createElementNS(NS, 'g'); g.dataset.part = k;
+      const fill = document.createElementNS(NS, 'path'); fill.setAttribute('d', P[k]); fill.setAttribute('class', 'sym-fill');
+      const line = document.createElementNS(NS, 'path'); line.setAttribute('d', P[k]); line.setAttribute('class', 'sym-line'); line.setAttribute('pathLength', '1');
+      g.append(fill, line); box.appendChild(g); parts[k] = { g, fill, line };
+    });
+    const steps = $$('#symSteps li'), tag = $('#symTag');
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#simbolo', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+      onUpdate: (st) => {
+        const done = st.progress > 0.86;
+        const k = Math.min(order.length - 1, Math.floor(st.progress / 0.86 * order.length));
+        steps.forEach((li, i) => { li.classList.toggle('is-on', i === k && !done); li.classList.toggle('is-done', i < k || done); });
+        order.forEach((p2, i) => parts[p2].g.classList.toggle('is-active', i === k && !done));
+        tag.textContent = done ? 'ALL IN EDUCAÇÃO' : LABEL[order[k]];
+        $('#symBar').style.transform = `scaleX(${st.progress})`;
+      } } });
+    // cada peça: o contorno se desenha e o dourado preenche
+    order.forEach((k, i) => {
+      const at = i * 0.215;
+      tl.fromTo(parts[k].line, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: 0.12 }, at)
+        .fromTo(parts[k].fill, { opacity: 0 }, { opacity: 1, duration: 0.08 }, at + 0.09)
+        .to(parts[k].line, { opacity: 0, duration: 0.05 }, at + 0.15);
+    });
+    // fechamento: um brilho atravessa o brasão completo
+    tl.fromTo('#symSheen', { attr: { x: -1200 } }, { attr: { x: 3300 }, duration: 0.12 }, 0.87);
   }
 
   /* ---------- versões ---------- */
@@ -222,10 +241,21 @@
     lb.addEventListener('click', close); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
 
+  /* ---------- plataforma: notebook 3D ---------- */
+  function mac() {
+    const api = window.AIEMac && AIEMac.init({ canvas: $('#macGL'), host: $('#macStage'), logo: 'assets/logo/brasao-dourado.png', screens: ['assets/img/tela-dashboard.jpg', 'assets/img/tela-certificado.jpg'] });
+    if (!api) { $('.mac__fallback').hidden = false; $('#macGL').hidden = true; return; }
+    ScrollTrigger.create({ trigger: '#macStage', start: 'top 85%', end: 'center 55%', scrub: 0.8, onUpdate: (s) => { api.st.open = s.progress; } });
+    $$('.mac__tabs button').forEach((b) => b.addEventListener('click', () => {
+      $$('.mac__tabs button').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); });
+      api.show(+b.dataset.screen);
+    }));
+  }
+
   /* ---------- início ---------- */
   function start() {
     const intro = safe('hero', hero);
-    ['reveals', 'symbol', 'versions', 'colors', 'type', 'bands', 'apps'].forEach((n) => safe(n, { reveals, symbol, versions, colors, type, bands, apps }[n]));
+    ['reveals', 'symbol', 'versions', 'colors', 'type', 'bands', 'mac', 'apps'].forEach((n) => safe(n, { reveals, symbol, versions, colors, type, bands, mac, apps }[n]));
     ScrollTrigger.refresh();
     gsap.to('#loaderBar', { scaleX: 1, duration: reduce ? 0.1 : 1.2, ease: 'power2.inOut', onComplete: () => {
       $('#loader').classList.add('is-done'); document.body.classList.remove('is-loading');
