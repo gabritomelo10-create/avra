@@ -266,8 +266,31 @@
     });
   }
 
+
+  /* anatomia do KV */
+  function anatomy() {
+    const hots = $$('#anatomy .hot'), items = $$('#anatomyList li');
+    const on = (i) => { hots.forEach((h, j) => h.classList.toggle('is-on', j === i)); items.forEach((l, j) => l.classList.toggle('is-on', j === i)); };
+    hots.forEach((h, i) => { h.addEventListener('click', () => on(i)); h.addEventListener('pointerenter', () => on(i)); });
+    items.forEach((l, i) => { l.addEventListener('pointerenter', () => on(i)); l.addEventListener('click', () => on(i)); });
+    on(0);
+  }
+
+  /* memória: reels do Instagram */
+  function reels() {
+    const box = $('#reels'), list = (window.EFR_REELS || []).filter(Boolean);
+    if (!list.length) {
+      box.insertAdjacentHTML('afterend', '<div class="reel-empty"><a class="reel-phone" href="https://www.instagram.com/fereformada/" target="_blank" rel="noopener" aria-label="Assistir aos vídeos no Instagram @fereformada"><div><span class="play"></span></div></a><p class="lead">Os vídeos do 25º Encontro estão no perfil oficial <a href="https://www.instagram.com/fereformada/" target="_blank" rel="noopener">@fereformada</a>.</p></div>');
+      return;
+    }
+    list.forEach((u) => box.insertAdjacentHTML('beforeend', '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a href="' + u + '" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>'));
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+    sc.onload = () => { if (window.instgrm) instgrm.Embeds.process(); setTimeout(() => { if (hasGsap) ScrollTrigger.refresh(); }, 1500); };
+    document.body.appendChild(sc);
+  }
+
   function start() {
-    [smooth, bar, reveals, mark, hero, verse, timeline, map, symbol, palette, writer, shirt, gallery].forEach(safe);
+    [smooth, bar, reveals, mark, hero, verse, anatomy, timeline, map, symbol, palette, writer, shirt, gallery, reels].forEach(safe);
     requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
     if (hasGsap) setTimeout(() => ScrollTrigger.refresh(), 600);
   }

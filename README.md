@@ -33,4 +33,4 @@ Apresentação interativa da identidade visual da ALL IN EDUCAÇÃO, com brasão
 
 ## 25º Encontro da Fé Reformada (`/efr25/`)
 
-Página da campanha "Nosso Deus faz história" (Apocalipse 1.1-8): KV escrito pela pena, versículo escrito com a rolagem, preletores, linha do tempo dos 25 anos, mapa do EFR Missões, construção do símbolo, identidade e aplicações. Mapa do Brasil: @svg-maps/brazil (CC BY 4.0).
+Case BRITTO* e memória dos 25 anos — campanha "Nosso Deus faz história" (Apocalipse 1.1-8). Para exibir vídeos do Instagram, cole os links em `efr25/assets/js/reels.js`: KV escrito pela pena, versículo escrito com a rolagem, preletores, linha do tempo dos 25 anos, mapa do EFR Missões, construção do símbolo, identidade e aplicações. Mapa do Brasil: @svg-maps/brazil (CC BY 4.0).
