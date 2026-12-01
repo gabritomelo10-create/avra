@@ -156,6 +156,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .misuse__img i::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .misuse__item figcaption { margin-top: 12px; font-size: 14px; font-weight: 600; opacity: .85; }
 
+.valor > div { align-items: baseline; }
+.valor h3 { grid-row: auto; }
+.formats__title { margin: 0 0 14px; font-size: 18px; font-weight: 600; line-height: 1.4; max-width: 34ch; }
+.formats li { padding: 16px 18px; }
+.valor .valor__lead { font-size: clamp(18px, 1.6vw, 22px); }
+@media (max-width: 560px) { .audience .formats { grid-template-columns: 1fr 1fr; } }
+
 /* ---------- founders extra ---------- */
 .founder__nums { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
 .founder__nums span { display: grid; padding: 10px 14px; border-radius: 10px; background: rgba(248,247,247,.06); border: 1px solid var(--line-l); font-size: 12px; opacity: .9; }
